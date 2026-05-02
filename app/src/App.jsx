@@ -61,10 +61,10 @@ function App() {
   const [currentBookingId, setCurrentBookingId] = useState(null);
   const [bookingState, setBookingState] = useState(null); // 'created' | 'paid' | 'jobComplete' | 'servicePaid'
 
-  // Split percentages — could be made configurable via UI
-  const ownerPercent = 80;
-  const platformPercent = 10;
-  const servicePercent = 10;
+  // Split percentages — set per booking from the UI
+  const [ownerPercent, setOwnerPercent] = useState(80);
+  const [platformPercent, setPlatformPercent] = useState(10);
+  const [servicePercent, setServicePercent] = useState(10);
 
   useEffect(() => {
     if (window.ethereum) {
@@ -145,7 +145,7 @@ function App() {
   /**
    * Step 1: Create booking + pay in one flow
    */
-  const handleCreateAndPayBooking = async ({ amount, ownerAddress, serviceProviderAddress }) => {
+  const handleCreateAndPayBooking = async ({ amount, ownerAddress, serviceProviderAddress, ownerPercent: op, platformPercent: pp, servicePercent: sp }) => {
     if (!contract) {
       setError('Please connect your wallet first.');
       return;
@@ -159,14 +159,19 @@ function App() {
       setCurrentBookingId(null);
       setBookingState(null);
 
+      // Persist the chosen percentages for the breakdown display
+      setOwnerPercent(op);
+      setPlatformPercent(pp);
+      setServicePercent(sp);
+
       // Step 1: Create booking
       showSnackbar('Creating booking on-chain...', 'info');
       const createTx = await contract.createBooking(
         ownerAddress,
         serviceProviderAddress,
-        ownerPercent,
-        platformPercent,
-        servicePercent
+        op,
+        pp,
+        sp
       );
       const createReceipt = await createTx.wait();
 

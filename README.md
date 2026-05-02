@@ -7,9 +7,11 @@
 When a guest pays for a booking:
 
 1. **Payment enters the smart contract**
-2. **Owner (80%)** and **Platform (10%)** receive their shares instantly
-3. **Service Provider (10%)** share is held in escrow
+2. **Owner** and **Platform** receive their shares instantly
+3. **Service Provider** share is held in escrow
 4. Once the job is marked complete, the service provider's share is released
+
+Split percentages are set per booking via the UI — no hardcoded values.
 
 No backend logic. Fully transparent. Trustless.
 
@@ -95,9 +97,10 @@ npx hardhat run scripts/deploy.js --network amoy
 1. Connect MetaMask wallet
 2. Enter booking amount (e.g. `0.05 ETH`)
 3. Enter owner and service provider wallet addresses
-4. Click **Pay & Split** — owner and platform receive instantly
-5. Click **Mark Job Complete** — unlocks service payment
-6. Click **Release Service Payment** — service provider receives their share
+4. Set the revenue split — Owner %, Platform %, Service % (must sum to 100)
+5. Click **Pay & Split** — owner and platform receive instantly, service share goes to escrow
+6. Click **Mark Job Complete** — unlocks service payment
+7. Click **Release Service Payment** — service provider receives their share
 
 ---
 
@@ -129,6 +132,8 @@ npx hardhat run scripts/deploy.js --network amoy
 
 ## Split Percentages
 
-Default: **80% Owner / 10% Platform / 10% Service Provider**
+Percentages are configured per booking in the UI. The three fields — **Owner %**, **Platform %**, and **Service %** — must sum to 100. The form validates this in real time and blocks submission until the split is valid.
 
-These are set per-booking in `createBooking()` and validated to sum to 100.
+Defaults: **80% Owner / 10% Platform / 10% Service Provider**
+
+These are passed directly to `createBooking()` on the contract, which enforces the 100% constraint on-chain as well.
