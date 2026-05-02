@@ -1,0 +1,14 @@
+{
+  "name": "splitstay-contracts",
+  "version": "1.0.0",
+  "description": "Smart contracts for SplitStay",
+  "main": "index.js",
+  "scripts": {
+    "test": "hardhat test"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "dotenv": "^17.4.2",
+    "hardhat": "^2.19.0"
+  }
+}
