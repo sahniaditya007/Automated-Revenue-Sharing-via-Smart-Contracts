@@ -31,6 +31,14 @@ Polygon Amoy Testnet / Hardhat Local
 
 ---
 
+## Preview
+<img width="397" height="581" alt="image" src="https://github.com/user-attachments/assets/35eed748-a24d-46a1-aff4-ff5cfbea2dc1" />
+<img width="1108" height="826" alt="image" src="https://github.com/user-attachments/assets/5b7982fb-b6fe-4f31-85f0-4a63d51424b4" />
+
+
+
+---
+
 ## Smart Contract Features
 
 - **Dynamic splits** — configurable owner/platform/service percentages per booking
